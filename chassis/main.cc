@@ -4,7 +4,7 @@
 #include "chassis/controller.hh"
 
 int main() {
-  Controller control("/dev/ttyACM0");
+  Controller control("/dev/ttyUSB0");
   control.connection.control = ControlDrive;
   control.connection.radius = 0;
   control.connection.velocity = 100;
