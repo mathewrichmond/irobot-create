@@ -7,4 +7,5 @@ cc_binary(
         "messages.hh",
         "serial.hh",
     ],
+    linkopts = ["-lpthread"],
 )
