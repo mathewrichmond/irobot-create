@@ -16,14 +16,10 @@ struct Serial {
   Serial(const char *path) {
     serial_port = open(path, O_RDWR);
     if (serial_port < 0) {
-      fprintf(stderr, "Error: opening serial port failed.");
-      fprintf(stderr, "path %s:\n", path);
-      throw SetupFailed();
+      throw strerror(errno);
     }
     if (tcgetattr(serial_port, &tty) != 0) {
-      fprintf(stderr, "Error: reading serial port configuration failed.");
-      fprintf(stderr, "serial_port %d:\n", serial_port);
-      throw SetupFailed();
+      throw strerror(errno);
     }
 
     // Set in/out baud rate to be 115200.
@@ -32,9 +28,7 @@ struct Serial {
 
     // Save tty settings, also checking for error.
     if (tcsetattr(serial_port, TCSANOW, &tty) != 0) {
-      fprintf(stderr, "Error: setting baud rate failed.");
-      fprintf(stderr, "serial_port %x:\n", TCSANOW);
-      throw SetupFailed();
+      throw strerror(errno);
     }
   }
 
