@@ -11,6 +11,8 @@
 namespace chassis {
 namespace serial {
 
+using namespace chassis::exceptions;
+
 struct Serial {
   int serial_port;
   struct termios tty;
