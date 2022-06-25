@@ -2,5 +2,13 @@
 #include <iostream>
 
 struct SetupFailed : public std::exception {
-  virtual const char *what() const throw() { return "Setup failed."; }
+  virtual const char *what() const throw() { return "Serial setup failed."; }
+};
+
+struct ReadFailed : public std::exception {
+  virtual const char *what() const throw() { return "Serial read failed."; }
+};
+
+struct WriteFailed : public std::exception {
+  virtual const char *what() const throw() { return "Serial write failed."; }
 };
