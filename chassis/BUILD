@@ -3,8 +3,10 @@ cc_binary(
     srcs = [
         "connection.hh",
         "controller.hh",
+        "exceptions.hh",
         "main.cc",
         "messages.hh",
         "serial.hh",
     ],
+    linkopts = ["-lpthread"],
 )
