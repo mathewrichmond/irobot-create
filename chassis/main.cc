@@ -1,18 +1,13 @@
 #include <chrono>
+#include <iostream>
 #include <thread>
 
 #include "chassis/controller.hh"
 
+using namespace chassis::controller;
+
 int main() {
   Controller control("/dev/ttyACM0");
-  control.connection.control = ControlDrive;
-  control.connection.radius = 0;
-  control.connection.velocity = 100;
-  std::this_thread::sleep_for(std::chrono::milliseconds(5000));
-  control.connection.radius = 0;
-  control.connection.velocity = -100;
-  std::this_thread::sleep_for(std::chrono::milliseconds(5000));
-  control.connection.radius = 0;
-  control.connection.velocity = 0;
-  std::this_thread::sleep_for(std::chrono::milliseconds(5000));
+  control.launch(Control::Listen, 100);
+  // std::this_thread::sleep_for(std::chrono::milliseconds(5000));
 }

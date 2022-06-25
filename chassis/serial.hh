@@ -7,6 +7,9 @@
 #include <termios.h> // Contains POSIX terminal control definitions.
 #include <unistd.h>  // write(), read(), close().
 
+namespace chassis {
+namespace serial {
+
 struct Serial {
   int serial_port;
   struct termios tty;
@@ -50,3 +53,6 @@ struct Serial {
     }
   }
 };
+
+} // namespace serial
+} // namespace chassis

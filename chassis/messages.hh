@@ -5,6 +5,9 @@
  *
  */
 
+namespace chassis {
+namespace messages {
+
 enum Opcode : unsigned char {
   OpcodeReset = 7,
   OpcodeStart = 128,
@@ -90,3 +93,6 @@ struct SensorData {
   short side_brush_current;
   unsigned char stasis;
 };
+
+} // namespace messages
+} // namespace chassis
