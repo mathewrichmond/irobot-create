@@ -8,7 +8,7 @@
 namespace chassis {
 namespace messages {
 
-enum Opcode : unsigned char {
+enum Opcode : uint8_t {
   OpcodeReset = 7,
   OpcodeStart = 128,
   OpcodeSafe = 131,
@@ -16,82 +16,117 @@ enum Opcode : unsigned char {
   OpcodePower = 133,
   OpcodeClean = 135,
   OpcodeDrive = 137,
-  OpcodeQuery = 142,
+  OpcodeSensors = 142,
+  OpcodeStream = 148,
+  OpcodeQueryList = 149,
+  OpcodeStopStream = 150,
   OpcodeSeekDock = 143,
   OpcodeStop = 173,
 };
 
-enum Mode : unsigned char {
+enum Mode : uint8_t {
   ModeOff = 0,
   ModePassive = 1,
   ModeSafe = 2,
   ModeFull = 3,
 };
 
-struct DriveCommand {
-  Opcode opcode = OpcodeDrive;
-  short velocity = 0;
-  short radius = 0;
+enum ChargingState : uint8_t {
+  NotCharging = 0,
+  ReconditioningCharging = 1,
+  FullCharging = 2,
+  TrickleCharging = 3,
+  Waiting = 4,
+  ChargingFaultCondition = 5,
 };
 
-struct QueryCommand {
-  Opcode opcode = OpcodeQuery;
-  unsigned char packet = 6;
+struct DriveCommand {
+  Opcode opcode = OpcodeDrive;
+  uint16_t velocity = 0;
+  uint16_t radius = 0;
+};
+
+struct SensorsCommand {
+  Opcode opcode = OpcodeSensors;
+  uint8_t packet;
+};
+
+struct QueryList {
+  Opcode opcode = OpcodeQueryList;
+  uint8_t packet_count = 4;
+  uint8_t voltage = 22;
+  uint8_t current = 23;
+  uint8_t temperature = 24;
+  uint8_t io_mode = 35;
+};
+
+struct BumpsAndWheelDrops {
+  bool right_bump : 1;
+  bool left_bump : 1;
+  bool right_wheel_drop : 1;
+  bool left_wheel_drop : 1;
+};
+
+struct QueryData {
+  uint16_t voltage;
+  int16_t current;
+  int8_t temperature;
+  uint8_t io_mode;
 };
 
 struct SensorData {
-  unsigned char bumps_wheel_drops;
-  unsigned char wall;
-  unsigned char cliff_left;
-  unsigned char cliff_front_left;
-  unsigned char cliff_front_right;
-  unsigned char cliff_right;
-  unsigned char virtual_wall;
-  unsigned char over_currents;
-  unsigned char dirt_detect;
-  unsigned char unused_1;
-  unsigned char ir_opcode;
-  unsigned char buttons;
-  short distance;
-  short angle;
-  unsigned char charging_state;
-  unsigned short voltage;
-  short current;
-  char temperature;
-  unsigned short battery_charge;
-  unsigned short battery_capacity;
-  unsigned short wall_signal;
-  unsigned short cliff_left_signal;
-  unsigned short cliff_front_left_signal;
-  unsigned short cliff_front_right_signal;
-  unsigned short cliff_right_signal;
-  unsigned char unused_2;
-  unsigned short unused_3;
-  unsigned short charger_available;
+  uint8_t bumps_wheel_drops;
+  uint8_t wall;
+  uint8_t cliff_left;
+  uint8_t cliff_front_left;
+  uint8_t cliff_front_right;
+  uint8_t cliff_right;
+  uint8_t virtual_wall;
+  uint8_t over_currents;
+  uint8_t dirt_detect;
+  uint8_t unused_1;
+  uint8_t ir_opcode;
+  uint8_t buttons;
+  int16_t distance;
+  int16_t angle;
+  uint8_t charging_state;
+  uint16_t voltage;
+  int16_t current;
+  uint8_t temperature;
+  uint16_t battery_charge;
+  uint16_t battery_capacity;
+  uint16_t wall_signal;
+  uint16_t cliff_left_signal;
+  uint16_t cliff_front_left_signal;
+  uint16_t cliff_front_right_signal;
+  uint16_t cliff_right_signal;
+  uint8_t unused_2;
+  uint16_t unused_3;
+  uint16_t charger_available;
   Mode mode;
-  unsigned short song_number;
-  unsigned short song_playing;
-  unsigned short io_stream_num_packets;
-  short velocity;
-  short radius;
-  short velocity_right;
-  short velocity_left;
-  short encoder_counts_left;
-  short encoder_counts_right;
-  unsigned char light_bumper;
-  unsigned short light_bump_left_signal;
-  unsigned short light_bump_front_left_signal;
-  unsigned short light_bump_center_left_signal;
-  unsigned short light_bump_center_right_signal;
-  unsigned short light_bump_front_right_signal;
-  unsigned short light_bump_right_signal;
-  unsigned char ir_opcode_left;
-  unsigned char ir_opcode_right;
-  short left_motor_current;
-  short right_motor_current;
-  short main_brush_current;
-  short side_brush_current;
-  unsigned char stasis;
+  uint16_t song_number;
+  uint16_t song_playing;
+  uint16_t io_stream_num_packets;
+  int16_t velocity;
+  int16_t radius;
+  int16_t velocity_right;
+  int16_t velocity_left;
+  int16_t encoder_counts_left;
+  int16_t encoder_counts_right;
+  uint8_t light_bumper;
+  uint16_t light_bump_left_signal;
+  uint16_t light_bump_front_left_signal;
+  uint16_t light_bump_center_left_signal;
+  uint16_t light_bump_center_right_signal;
+  uint16_t light_bump_front_right_signal;
+  uint16_t light_bump_right_signal;
+  uint8_t ir_opcode_left;
+  uint8_t ir_opcode_right;
+  int16_t left_motor_current;
+  int16_t right_motor_current;
+  int16_t main_brush_current;
+  int16_t side_brush_current;
+  uint8_t stasis;
 };
 
 } // namespace messages
